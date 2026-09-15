@@ -1,0 +1,30 @@
+{"kind":"deck","id":"pr/xu8drp","name":"Deck"}
+{"kind":"layout","layoutId":"4aaeca56-f8a3-4162-aaf3-9131d3e9bcaf","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"e106f561-813a-4d5f-912b-312100a62817","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/vy9bnt","slide":1,"title":"Slide 1","textShapes":0}
+{"kind":"image","id":"im/z2x4na18","slide":1,"name":"","alt":"Original source panel 1","bbox":[0,1.97,1500,986.06]}
+{"kind":"notes","id":"nt/vy9bnt","slide":1,"text":"Unmodified panel 1 extracted from the user's supplied collage. Original claims and figures are retained here for reference. Use Campus_Compass_Updated.pptx for the implemented project."}
+{"kind":"slide","id":"sl/az0trw","slide":2,"title":"Slide 2","textShapes":0}
+{"kind":"image","id":"im/3ahsbips","slide":2,"name":"","alt":"Original source panel 2","bbox":[0,2.95,1500,984.1]}
+{"kind":"notes","id":"nt/az0trw","slide":2,"text":"Unmodified panel 2 extracted from the user's supplied collage. Original claims and figures are retained here for reference. Use Campus_Compass_Updated.pptx for the implemented project."}
+{"kind":"slide","id":"sl/2jibcp","slide":3,"title":"Slide 3","textShapes":0}
+{"kind":"image","id":"im/3m90nidg","slide":3,"name":"","alt":"Original source panel 3","bbox":[0,1.97,1500,986.06]}
+{"kind":"notes","id":"nt/2jibcp","slide":3,"text":"Unmodified panel 3 extracted from the user's supplied collage. Original claims and figures are retained here for reference. Use Campus_Compass_Updated.pptx for the implemented project."}
+{"kind":"slide","id":"sl/ofvlal","slide":4,"title":"Slide 4","textShapes":0}
+{"kind":"image","id":"im/hs7mhw7e","slide":4,"name":"","alt":"Original source panel 4","bbox":[1.54,0,1496.93,990]}
+{"kind":"notes","id":"nt/ofvlal","slide":4,"text":"Unmodified panel 4 extracted from the user's supplied collage. Original claims and figures are retained here for reference. Use Campus_Compass_Updated.pptx for the implemented project."}
+{"kind":"slide","id":"sl/9pt2rs","slide":5,"title":"Slide 5","textShapes":0}
+{"kind":"image","id":"im/fax0nyt8","slide":5,"name":"","alt":"Original source panel 5","bbox":[0.05,0,1499.91,990]}
+{"kind":"notes","id":"nt/9pt2rs","slide":5,"text":"Unmodified panel 5 extracted from the user's supplied collage. Original claims and figures are retained here for reference. Use Campus_Compass_Updated.pptx for the implemented project."}
+{"kind":"slide","id":"sl/nan3u0","slide":6,"title":"Slide 6","textShapes":0}
+{"kind":"image","id":"im/alwbql0f","slide":6,"name":"","alt":"Original source panel 6","bbox":[1.54,0,1496.93,990]}
+{"kind":"notes","id":"nt/nan3u0","slide":6,"text":"Unmodified panel 6 extracted from the user's supplied collage. Original claims and figures are retained here for reference. Use Campus_Compass_Updated.pptx for the implemented project."}
+{"kind":"slide","id":"sl/e08srt","slide":7,"title":"Slide 7","textShapes":0}
+{"kind":"image","id":"im/x8rmhkja","slide":7,"name":"","alt":"Original source panel 7","bbox":[0,9.44,1500,971.12]}
+{"kind":"notes","id":"nt/e08srt","slide":7,"text":"Unmodified panel 7 extracted from the user's supplied collage. Original claims and figures are retained here for reference. Use Campus_Compass_Updated.pptx for the implemented project."}
+{"kind":"slide","id":"sl/bbtb0t","slide":8,"title":"Slide 8","textShapes":0}
+{"kind":"image","id":"im/pcny1s76","slide":8,"name":"","alt":"Original source panel 8","bbox":[0,10.41,1500,969.18]}
+{"kind":"notes","id":"nt/bbtb0t","slide":8,"text":"Unmodified panel 8 extracted from the user's supplied collage. Original claims and figures are retained here for reference. Use Campus_Compass_Updated.pptx for the implemented project."}
+{"kind":"slide","id":"sl/1fdbla","slide":9,"title":"Slide 9","textShapes":0}
+{"kind":"image","id":"im/503qxojy","slide":9,"name":"","alt":"Original source panel 9","bbox":[0,9.44,1500,971.12]}
+{"kind":"notes","id":"nt/1fdbla","slide":9,"text":"Unmodified panel 9 extracted from the user's supplied collage. Original claims and figures are retained here for reference. Use Campus_Compass_Updated.pptx for the implemented project."}

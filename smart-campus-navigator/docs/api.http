@@ -1,0 +1,79 @@
+@baseUrl = http://localhost:8080/api
+
+### Readiness and active database profile
+GET {{baseUrl}}/health
+
+### Seeded student
+GET {{baseUrl}}/students/1
+
+### All campus locations
+GET {{baseUrl}}/locations
+
+### Library
+GET {{baseUrl}}/locations/1
+
+### All bidirectional campus edges
+GET {{baseUrl}}/edges
+
+### Context-aware route (defaults to this mode when omitted)
+POST {{baseUrl}}/routes
+Content-Type: application/json
+
+{"sourceId":1,"destinationId":5,"routingMode":"CONTEXT_AWARE","studentId":1,"at":"2026-09-07T13:42:00+05:30"}
+
+### Compare shortest-distance route
+POST {{baseUrl}}/routes
+Content-Type: application/json
+
+{"sourceId":1,"destinationId":5,"routingMode":"SHORTEST"}
+
+### Compare fastest route
+POST {{baseUrl}}/routes
+Content-Type: application/json
+
+{"sourceId":1,"destinationId":5,"routingMode":"FASTEST"}
+
+### Weekly timetable
+GET {{baseUrl}}/schedules/student/1
+
+### Create a class (copy returned id for update/delete below)
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{"studentId":1,"dayOfWeek":"SATURDAY","startTime":"10:00","endTime":"10:50","destinationLocationId":8,"courseName":"Pervasive Computing · Project Lab"}
+
+### Replace 21 with the id returned by create
+PUT {{baseUrl}}/schedules/21
+Content-Type: application/json
+
+{"studentId":1,"dayOfWeek":"SATURDAY","startTime":"10:00","endTime":"11:00","destinationLocationId":17,"courseName":"Pervasive Computing · Project Lab"}
+
+### Remove class; replace 21 with your created id
+DELETE {{baseUrl}}/schedules/21
+
+### Next class at a repeatable evaluation time; %2B encodes the UTC offset sign
+GET {{baseUrl}}/context/next-destination/1?at=2026-09-07T13:42:00%2B05:30
+
+### Departure recommendation with 3-minute buffer
+GET {{baseUrl}}/context/recommendation/1?currentLocationId=1&at=2026-09-07T13:42:00%2B05:30
+
+### Live recommendation using current campus time
+GET {{baseUrl}}/context/recommendation/1?currentLocationId=1
+
+### Clear B-Dome to LT-3 congestion; smart route changes to B-Dome
+PUT {{baseUrl}}/edges/2/context
+Content-Type: application/json
+
+{"blocked":false,"congestionLevel":"LOW"}
+
+### Block that connection; excluded by every mode
+PUT {{baseUrl}}/edges/2/context
+Content-Type: application/json
+
+{"blocked":true,"congestionLevel":"LOW"}
+
+### Restore the original demonstration condition
+PUT {{baseUrl}}/edges/2/context
+Content-Type: application/json
+
+{"blocked":false,"congestionLevel":"HIGH"}

@@ -1,0 +1,98 @@
+{
+  "nextClass": {
+    "schedule": {
+      "id": 3,
+      "studentId": 1,
+      "dayOfWeek": "MONDAY",
+      "startTime": "14:00:00",
+      "endTime": "14:50:00",
+      "destinationLocationId": 5,
+      "courseName": "CS F372 · Operating Systems",
+      "destination": {
+        "id": 5,
+        "name": "LT-3",
+        "latitude": 15.3906,
+        "longitude": 73.88018,
+        "type": "ACADEMIC",
+        "description": "Lecture theatre 3, east of the central academic block."
+      }
+    },
+    "startsAt": "2026-09-07T14:00:00+05:30",
+    "endsAt": "2026-09-07T14:50:00+05:30",
+    "minutesUntilStart": 18.0
+  },
+  "route": {
+    "route": [
+      {
+        "id": 1,
+        "name": "Library",
+        "latitude": 15.39165,
+        "longitude": 73.87905,
+        "type": "LIBRARY",
+        "description": "Reading rooms, reference books and quiet study spaces."
+      },
+      {
+        "id": 8,
+        "name": "C-Wing",
+        "latitude": 15.39153,
+        "longitude": 73.8803,
+        "type": "ACADEMIC",
+        "description": "Classrooms and laboratories along the east wing."
+      },
+      {
+        "id": 5,
+        "name": "LT-3",
+        "latitude": 15.3906,
+        "longitude": 73.88018,
+        "type": "ACADEMIC",
+        "description": "Lecture theatre 3, east of the central academic block."
+      }
+    ],
+    "edges": [
+      {
+        "id": 3,
+        "sourceLocationId": 1,
+        "destinationLocationId": 8,
+        "distanceMeters": 240.0,
+        "estimatedWalkingTimeMinutes": 3.0,
+        "blocked": false,
+        "congestionLevel": "LOW"
+      },
+      {
+        "id": 4,
+        "sourceLocationId": 8,
+        "destinationLocationId": 5,
+        "distanceMeters": 240.0,
+        "estimatedWalkingTimeMinutes": 3.0,
+        "blocked": false,
+        "congestionLevel": "LOW"
+      }
+    ],
+    "totalDistanceMeters": 480.0,
+    "estimatedTimeMinutes": 6.0,
+    "reason": "Your next class starts within 30 minutes. Travel time has a higher weight, with penalties for congestion.",
+    "coordinates": [
+      [
+        15.39165,
+        73.87905
+      ],
+      [
+        15.39153,
+        73.8803
+      ],
+      [
+        15.3906,
+        73.88018
+      ]
+    ],
+    "routingMode": "CONTEXT_AWARE",
+    "score": 3.4,
+    "urgent": true
+  },
+  "recommendedLeaveTime": "2026-09-07T13:51:00+05:30",
+  "estimatedArrivalTime": "2026-09-07T13:48:00+05:30",
+  "safetyBufferMinutes": 3,
+  "status": "WAIT",
+  "message": "Leave by Mon, 1:51 PM for LT-3.",
+  "currentTime": "2026-09-07T13:42:00+05:30"
+}

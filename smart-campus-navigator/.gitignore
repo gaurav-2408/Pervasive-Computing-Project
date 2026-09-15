@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+.tools/
+.runtime/
+.env
+*.log
+.idea/
+.vscode/
+*.iml
+*.tsbuildinfo
+backend/data/

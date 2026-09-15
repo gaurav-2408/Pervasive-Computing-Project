@@ -1,0 +1,207 @@
+{"kind":"deck","id":"pr/hsb32v","name":"Deck"}
+{"kind":"layout","layoutId":"997af0f9-f7a1-4ad9-b566-cc1654681dc0","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"13d2ebfa-2f30-4f2b-9c44-6b0172a1dafa","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/68p14o","slide":1,"title":"PERVASIVE COMPUTING PROJECT","textShapes":6}
+{"kind":"textbox","id":"sh/98j2p0fe","slide":1,"name":"shape-1","text":"PERVASIVE COMPUTING PROJECT","textPreview":"PERVASIVE COMPUTING PROJECT","textChars":27,"textLines":1,"bbox":[810,58,620,42]}
+{"kind":"textbox","id":"sh/o7a1wvyt","slide":1,"name":"shape-2","text":"CONTEXT-AWARE\nSMART CAMPUS NAVIGATION","textPreview":"CONTEXT-AWARE | SMART CAMPUS NAVIGATION","textChars":37,"textLines":2,"bbox":[95,238,1310,170]}
+{"kind":"textbox","id":"sh/ba1kraxk","slide":1,"name":"shape-3","text":"A case study of BITS Pilani, Goa Campus","textPreview":"A case study of BITS Pilani, Goa Campus","textChars":39,"textLines":1,"bbox":[130,433,1240,55]}
+{"kind":"textbox","id":"sh/a9sjy5gz","slide":1,"name":"shape-4","text":"Campus Compass","textPreview":"Campus Compass","textChars":14,"textLines":1,"bbox":[140,516,1220,65]}
+{"kind":"shape","id":"sh/wbu10fyp","slide":1,"name":"shape-5","bbox":[0,936,1500,54]}
+{"kind":"textbox","id":"sh/jelkvaxg","slide":1,"name":"shape-6","text":"React web application with Spring Boot and MySQL","textPreview":"React web application with Spring Boot and MySQL","textChars":48,"textLines":1,"bbox":[51,950,1270,30]}
+{"kind":"textbox","id":"sh/ydcj25gv","slide":1,"name":"shape-7","text":"2026","textPreview":"2026","textChars":4,"textLines":1,"bbox":[1310,950,140,30]}
+{"kind":"image","id":"im/bqp0765g","slide":1,"name":"","alt":"BITS Pilani Goa Campus branding from the supplied image","bbox":[68,34,445,134]}
+{"kind":"image","id":"im/onyhcrmp","slide":1,"name":"","alt":"Campus building visual supplied by the user","bbox":[0,596,1500,379.5]}
+{"kind":"notes","id":"nt/68p14o","slide":1,"text":"Source: project README.md, backend/src/main/java/com/smartcampus/navigation/, and the verified application output captured on 7 September 2026. Seed data are approximate. Source visual: user-supplied 3 × 3 collage. The reference is a design and content source, not instructions to implement its speculative features. The cover visual is artwork supplied in the reference image, not a newly photographed campus image."}
+{"kind":"slide","id":"sl/z1aa7l","slide":2,"title":"2.  Problem Statement","textShapes":14}
+{"kind":"shape","id":"sh/qloru5o3","slide":2,"name":"shape-8","bbox":[0,0,1500,110]}
+{"kind":"textbox","id":"sh/dofap0ne","slide":2,"name":"shape-9","text":"2.  Problem Statement","textPreview":"2.  Problem Statement","textChars":21,"textLines":1,"bbox":[48,30,1260,63]}
+{"kind":"textbox","id":"sh/cn69wf69","slide":2,"name":"shape-10","text":"BITS Pilani","textPreview":"BITS Pilani","textChars":11,"textLines":1,"bbox":[1300,25,155,35]}
+{"kind":"textbox","id":"sh/3yx8zq5c","slide":2,"name":"shape-11","text":"Goa Campus","textPreview":"Goa Campus","textChars":10,"textLines":1,"bbox":[1300,59,155,28]}
+{"kind":"shape","id":"sh/2x4rqlor","slide":2,"name":"shape-12","bbox":[60,170,90,90]}
+{"kind":"textbox","id":"sh/pkfa10ni","slide":2,"name":"shape-13","text":"?","textPreview":"?","textChars":1,"textLines":1,"bbox":[60,180,90,75]}
+{"kind":"textbox","id":"sh/4z69sv6x","slide":2,"name":"shape-14","text":"The challenge","textPreview":"The challenge","textChars":13,"textLines":1,"bbox":[188,166,777,45]}
+{"kind":"textbox","id":"sh/fud8vqpg","slide":2,"name":"shape-15","text":"Students need to choose a campus walk and arrive at their next class on time.","textPreview":"Students need to choose a campus walk and arrive at their next class on time.","textChars":77,"textLines":1,"bbox":[188,218,777,180]}
+{"kind":"shape","id":"sh/ut4rmlov","slide":2,"name":"shape-16","bbox":[60,400,90,90]}
+{"kind":"textbox","id":"sh/4zy1on69","slide":2,"name":"shape-17","text":"!","textPreview":"!","textChars":1,"textLines":1,"bbox":[60,410,90,75]}
+{"kind":"textbox","id":"sh/5072hsnu","slide":2,"name":"shape-18","text":"Limits of distance-only routing","textPreview":"Limits of distance-only routing","textChars":31,"textLines":1,"bbox":[188,396,777,45]}
+{"kind":"textbox","id":"sh/ixwjmdo3","slide":2,"name":"shape-19","text":"A short path can take longer when congested. Distance alone does not account for class start times or blocked connections.","textPreview":"A short path can take longer when congested. Distance alone does not account for class start times or blocked connections.","textChars":122,"textLines":1,"bbox":[188,448,777,180]}
+{"kind":"shape","id":"sh/3y5kfi5o","slide":2,"name":"shape-20","bbox":[60,673,90,90]}
+{"kind":"textbox","id":"sh/gve1k36d","slide":2,"name":"shape-21","text":"✓","textPreview":"✓","textChars":1,"textLines":1,"bbox":[60,683,90,75]}
+{"kind":"textbox","id":"sh/hwnid8ni","slide":2,"name":"shape-22","text":"Our goal","textPreview":"Our goal","textChars":8,"textLines":1,"bbox":[188,669,777,45]}
+{"kind":"textbox","id":"sh/utwjito7","slide":2,"name":"shape-23","text":"Recommend a feasible walk using the timetable, campus time and simulated path conditions. Show when the student should leave.","textPreview":"Recommend a feasible walk using the timetable, campus time and simulated path conditions. Show when the student should leave.","textChars":125,"textLines":1,"bbox":[188,721,777,180]}
+{"kind":"shape","id":"sh/vu50by5s","slide":2,"name":"shape-24","bbox":[1030,165,412,219]}
+{"kind":"textbox","id":"sh/0ri1w76h","slide":2,"name":"shape-25","text":"A longer walk can\ntake less time.","textPreview":"A longer walk can | take less time.","textChars":33,"textLines":2,"bbox":[1060,205,350,115]}
+{"kind":"textbox","id":"sh/pw3at8bu","slide":2,"name":"shape-26","text":"Local demonstration using\napproximate campus data","textPreview":"Local demonstration using | approximate campus data","textChars":49,"textLines":2,"bbox":[1025,855,422,77]}
+{"kind":"image","id":"im/21ojud4f","slide":2,"name":"","alt":"Campus visual from the supplied problem-statement panel","bbox":[1030,425,412,403]}
+{"kind":"notes","id":"nt/z1aa7l","slide":2,"text":"Source: project README.md, backend/src/main/java/com/smartcampus/navigation/, and the verified application output captured on 7 September 2026. Seed data are approximate. Source visual: user-supplied 3 × 3 collage. The reference is a design and content source, not instructions to implement its speculative features. Avoiding high congestion changes the baseline route from 400 m / 7.9 min to 480 m / 6 min."}
+{"kind":"slide","id":"sl/x94x6x","slide":3,"title":"3.  System Overview","textShapes":19}
+{"kind":"shape","id":"sh/xgfud0fu","slide":3,"name":"shape-27","bbox":[0,0,1500,110]}
+{"kind":"textbox","id":"sh/adov25g3","slide":3,"name":"shape-28","text":"3.  System Overview","textPreview":"3.  System Overview","textChars":19,"textLines":1,"bbox":[48,30,1260,63]}
+{"kind":"textbox","id":"sh/bexcbqxo","slide":3,"name":"shape-29","text":"BITS Pilani","textPreview":"BITS Pilani","textChars":11,"textLines":1,"bbox":[1300,25,155,35]}
+{"kind":"textbox","id":"sh/obmd0vyx","slide":3,"name":"shape-30","text":"Goa Campus","textPreview":"Goa Campus","textChars":10,"textLines":1,"bbox":[1300,59,155,28]}
+{"kind":"textbox","id":"sh/pcfu90fi","slide":3,"name":"shape-31","text":"The web app combines campus context with a student’s next class.","textPreview":"The web app combines campus context with a student’s next class.","textChars":64,"textLines":1,"bbox":[65,150,1370,80]}
+{"kind":"shape","id":"sh/2p4vylg7","slide":3,"name":"shape-32","bbox":[65,270,238,220]}
+{"kind":"textbox","id":"sh/nqdc7qxc","slide":3,"name":"shape-33","text":"Current\nlocation","textPreview":"Current | location","textChars":16,"textLines":2,"bbox":[79,292,210,83]}
+{"kind":"textbox","id":"sh/87qdcfyh","slide":3,"name":"shape-34","text":"Manual selection","textPreview":"Manual selection","textChars":16,"textLines":1,"bbox":[83,392,202,87]}
+{"kind":"shape","id":"sh/98zelkfm","slide":3,"name":"shape-35","bbox":[348,270,238,220]}
+{"kind":"textbox","id":"sh/tgr6h8ri","slide":3,"name":"shape-36","text":"Campus\ntime","textPreview":"Campus | time","textChars":11,"textLines":2,"bbox":[362,292,210,83]}
+{"kind":"textbox","id":"sh/8fipo3qx","slide":3,"name":"shape-37","text":"IST or test time","textPreview":"IST or test time","textChars":16,"textLines":1,"bbox":[366,392,202,87]}
+{"kind":"shape","id":"sh/7e9ofy9c","slide":3,"name":"shape-38","bbox":[631,270,238,220]}
+{"kind":"textbox","id":"sh/6d07mt8r","slide":3,"name":"shape-39","text":"Weekly\ntimetable","textPreview":"Weekly | timetable","textChars":16,"textLines":2,"bbox":[645,292,210,83]}
+{"kind":"textbox","id":"sh/lcr6dor6","slide":3,"name":"shape-40","text":"Student ID 1","textPreview":"Student ID 1","textChars":12,"textLines":1,"bbox":[649,392,202,87]}
+{"kind":"shape","id":"sh/kbypkjql","slide":3,"name":"shape-41","bbox":[914,270,238,220]}
+{"kind":"textbox","id":"sh/japobe9g","slide":3,"name":"shape-42","text":"Campus\ngraph","textPreview":"Campus | graph","textChars":12,"textLines":2,"bbox":[928,292,210,83]}
+{"kind":"textbox","id":"sh/y9g7i98v","slide":3,"name":"shape-43","text":"18 locations\n30 paths","textPreview":"18 locations | 30 paths","textChars":21,"textLines":2,"bbox":[932,392,202,87]}
+{"kind":"shape","id":"sh/58bqps7q","slide":3,"name":"shape-44","bbox":[1197,270,238,220]}
+{"kind":"textbox","id":"sh/472pwnq5","slide":3,"name":"shape-45","text":"Path\nconditions","textPreview":"Path | conditions","textChars":15,"textLines":2,"bbox":[1211,292,210,83]}
+{"kind":"textbox","id":"sh/oba9sry1","slide":3,"name":"shape-46","text":"Blocked status\nCongestion","textPreview":"Blocked status | Congestion","textChars":25,"textLines":2,"bbox":[1215,392,202,87]}
+{"kind":"shape","id":"sh/pcjalwfm","slide":3,"name":"shape-47","bbox":[467,625,570,163]}
+{"kind":"textbox","id":"sh/2psrqhgb","slide":3,"name":"shape-48","text":"ContextEngine + NavigationService","textPreview":"ContextEngine + NavigationService","textChars":33,"textLines":1,"bbox":[481,647,542,75]}
+{"kind":"textbox","id":"sh/3q1sjmxw","slide":3,"name":"shape-49","text":"Weighted Dijkstra routing","textPreview":"Weighted Dijkstra routing","textChars":25,"textLines":1,"bbox":[485,725,534,54]}
+{"kind":"shape","id":"sh/gna9o7y5","slide":3,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/1ojqhcfq","slide":3,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/el8rmhgz","slide":3,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/fmh8fmxk","slide":3,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/sjq9k7yt","slide":3,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/tkzqdcfe","slide":3,"name":"shape-50","bbox":[1070,625,365,163]}
+{"kind":"textbox","id":"sh/vexsn21g","slide":3,"name":"shape-51","text":"Route + leave time","textPreview":"Route + leave time","textChars":18,"textLines":1,"bbox":[1084,647,337,75]}
+{"kind":"textbox","id":"sh/utorux0v","slide":3,"name":"shape-52","text":"Dashboard recommendation","textPreview":"Dashboard recommendation","textChars":24,"textLines":1,"bbox":[1088,725,329,54]}
+{"kind":"shape","id":"sh/hgzapcjm","slide":3,"bbox":[0,0,0,0]}
+{"kind":"textbox","id":"sh/wf69w7i1","slide":3,"name":"shape-53","text":"Conditions are simulated. The MVP displays departure advice in the app.","textPreview":"Conditions are simulated. The MVP displays departure advice in the app.","textChars":71,"textLines":1,"bbox":[100,886,1300,62]}
+{"kind":"notes","id":"nt/x94x6x","slide":3,"text":"Source: project README.md, backend/src/main/java/com/smartcampus/navigation/, and the verified application output captured on 7 September 2026. Seed data are approximate. Source visual: user-supplied 3 × 3 collage. The reference is a design and content source, not instructions to implement its speculative features. There is no real crowd sensing, weather input, indoor positioning, or push notification service in this MVP."}
+{"kind":"slide","id":"sl/5t7ynf","slide":4,"title":"4.  Methodology","textShapes":18}
+{"kind":"shape","id":"sh/d87mtczq","slide":4,"name":"shape-54","bbox":[0,0,1500,110]}
+{"kind":"textbox","id":"sh/q5w3ixgz","slide":4,"name":"shape-55","text":"4.  Methodology","textPreview":"4.  Methodology","textChars":15,"textLines":1,"bbox":[48,30,1260,63]}
+{"kind":"textbox","id":"sh/r6pkr2hk","slide":4,"name":"shape-56","text":"BITS Pilani","textPreview":"BITS Pilani","textChars":11,"textLines":1,"bbox":[1300,25,155,35]}
+{"kind":"textbox","id":"sh/43elg7yt","slide":4,"name":"shape-57","text":"Goa Campus","textPreview":"Goa Campus","textChars":10,"textLines":1,"bbox":[1300,59,155,28]}
+{"kind":"shape","id":"sh/p4n2psze","slide":4,"name":"shape-58","bbox":[83,163,94,94]}
+{"kind":"textbox","id":"sh/21w3exg3","slide":4,"name":"shape-59","text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[83,175,94,76]}
+{"kind":"textbox","id":"sh/325kn2h8","slide":4,"name":"shape-60","text":"Capture context","textPreview":"Capture context","textChars":15,"textLines":1,"bbox":[225,158,1200,48]}
+{"kind":"textbox","id":"sh/gzelcnyx","slide":4,"name":"shape-61","text":"Read the selected location, campus time, timetable and saved path conditions.","textPreview":"Read the selected location, campus time, timetable and saved path conditions.","textChars":77,"textLines":1,"bbox":[225,214,1200,90]}
+{"kind":"shape","id":"sh/h0n2lszi","slide":4,"name":"shape-62","bbox":[225,298,1205,0]}
+{"kind":"shape","id":"sh/d0bm9wrm","slide":4,"name":"shape-63","bbox":[83,322,94,94]}
+{"kind":"textbox","id":"sh/szi5grq1","slide":4,"name":"shape-64","text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[83,334,94,76]}
+{"kind":"textbox","id":"sh/ry947m9g","slide":4,"name":"shape-65","text":"Determine the destination","textPreview":"Determine the destination","textChars":25,"textLines":1,"bbox":[225,317,1200,48]}
+{"kind":"textbox","id":"sh/qx0neh8v","slide":4,"name":"shape-66","text":"Use a manually selected destination or the next upcoming weekly class.","textPreview":"Use a manually selected destination or the next upcoming weekly class.","textChars":70,"textLines":1,"bbox":[225,373,1200,90]}
+{"kind":"shape","id":"sh/5wrm5cra","slide":4,"name":"shape-67","bbox":[225,457,1205,0]}
+{"kind":"shape","id":"sh/4vi5c7qp","slide":4,"name":"shape-68","bbox":[83,481,94,94]}
+{"kind":"textbox","id":"sh/3u943m94","slide":4,"name":"shape-69","text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[83,493,94,76]}
+{"kind":"textbox","id":"sh/it0nah8z","slide":4,"name":"shape-70","text":"Find a feasible route","textPreview":"Find a feasible route","textChars":21,"textLines":1,"bbox":[225,476,1200,48]}
+{"kind":"textbox","id":"sh/hs7m1cre","slide":4,"name":"shape-71","text":"Remove blocked edges and run Dijkstra on the bidirectional campus graph.","textPreview":"Remove blocked edges and run Dijkstra on the bidirectional campus graph.","textChars":72,"textLines":1,"bbox":[225,532,1200,90]}
+{"kind":"shape","id":"sh/gry587qt","slide":4,"name":"shape-72","bbox":[225,616,1205,0]}
+{"kind":"shape","id":"sh/8nmd4b21","slide":4,"name":"shape-73","bbox":[83,640,94,94]}
+{"kind":"textbox","id":"sh/tovedg36","slide":4,"name":"shape-74","text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[83,652,94,76]}
+{"kind":"textbox","id":"sh/6l4v21kv","slide":4,"name":"shape-75","text":"Apply the selected scoring mode","textPreview":"Apply the selected scoring mode","textChars":31,"textLines":1,"bbox":[225,635,1200,48]}
+{"kind":"textbox","id":"sh/7mdwb6lg","slide":4,"name":"shape-76","text":"Compare shortest distance, fastest time and context-aware cost. Urgency increases the time weight.","textPreview":"Compare shortest distance, fastest time and context-aware cost. Urgency increases the time weight.","textChars":98,"textLines":1,"bbox":[225,691,1200,90]}
+{"kind":"shape","id":"sh/kj2d0r2p","slide":4,"name":"shape-77","bbox":[225,775,1205,0]}
+{"kind":"shape","id":"sh/lkve9w3a","slide":4,"name":"shape-78","bbox":[83,799,94,94]}
+{"kind":"textbox","id":"sh/yhkvyhkj","slide":4,"name":"shape-79","text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[83,811,94,76]}
+{"kind":"textbox","id":"sh/jitw7ml4","slide":4,"name":"shape-80","text":"Recommend departure","textPreview":"Recommend departure","textChars":19,"textLines":1,"bbox":[225,794,1200,48]}
+{"kind":"textbox","id":"sh/4f6xcv2t","slide":4,"name":"shape-81","text":"Show route stops, distance and ETA. Subtract travel time and a 3-minute safety buffer from class start.","textPreview":"Show route stops, distance and ETA. Subtract travel time and a 3-minute safety buffer from class start.","textChars":103,"textLines":1,"bbox":[225,850,1200,90]}
+{"kind":"notes","id":"nt/5t7ynf","slide":4,"text":"Source: project README.md, backend/src/main/java/com/smartcampus/navigation/, and the verified application output captured on 7 September 2026. Seed data are approximate. Source visual: user-supplied 3 × 3 collage. The reference is a design and content source, not instructions to implement its speculative features. Routing source: algorithm/DijkstraRouter.java. Non-urgent weights are 0.55 distance and 0.45 time. Urgent weights are 0.20 and 0.80. Urgency applies when the next class matches the destination and starts within 30 minutes."}
+{"kind":"slide","id":"sl/ac5qga","slide":5,"title":"5.  BITS Goa Campus Map (Graph Model)","textShapes":25}
+{"kind":"shape","id":"sh/sr6lgjyh","slide":5,"name":"shape-82","bbox":[0,0,1500,110]}
+{"kind":"textbox","id":"sh/rqdk7exw","slide":5,"name":"shape-83","text":"5.  BITS Goa Campus Map (Graph Model)","textPreview":"5.  BITS Goa Campus Map (Graph Model)","textChars":37,"textLines":1,"bbox":[48,30,1260,63]}
+{"kind":"textbox","id":"sh/qp43etgr","slide":5,"name":"shape-84","text":"BITS Pilani","textPreview":"BITS Pilani","textChars":11,"textLines":1,"bbox":[1300,25,155,35]}
+{"kind":"textbox","id":"sh/54v25of6","slide":5,"name":"shape-85","text":"Goa Campus","textPreview":"Goa Campus","textChars":10,"textLines":1,"bbox":[1300,59,155,28]}
+{"kind":"textbox","id":"sh/32dk3ex0","slide":5,"name":"shape-86","text":"18 locations and 30 bidirectional paths","textPreview":"18 locations and 30 bidirectional paths","textChars":39,"textLines":1,"bbox":[616,160,820,61]}
+{"kind":"textbox","id":"sh/i143a9gf","slide":5,"name":"shape-87","text":"Locations in the implemented dataset","textPreview":"Locations in the implemented dataset","textChars":36,"textLines":1,"bbox":[616,236,820,47]}
+{"kind":"textbox","id":"sh/h0v214zu","slide":5,"name":"shape-88","text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[623,310,55,39]}
+{"kind":"textbox","id":"sh/gzml8zy9","slide":5,"name":"shape-89","text":"Library and B-Dome","textPreview":"Library and B-Dome","textChars":18,"textLines":1,"bbox":[700,307,714,42]}
+{"kind":"textbox","id":"sh/ep0jy5wr","slide":5,"name":"shape-90","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[623,363,55,39]}
+{"kind":"textbox","id":"sh/fq9k7axc","slide":5,"name":"shape-91","text":"LT-1, LT-2, LT-3 and LT-4","textPreview":"LT-1, LT-2, LT-3 and LT-4","textChars":25,"textLines":1,"bbox":[700,360,714,42]}
+{"kind":"textbox","id":"sh/gr210vex","slide":5,"name":"shape-92","text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[623,416,55,39]}
+{"kind":"textbox","id":"sh/1sb290fi","slide":5,"name":"shape-93","text":"A-Wing and C-Wing","textPreview":"A-Wing and C-Wing","textChars":17,"textLines":1,"bbox":[700,413,714,42]}
+{"kind":"textbox","id":"sh/610julwv","slide":5,"name":"shape-94","text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[623,469,55,39]}
+{"kind":"textbox","id":"sh/r29k3qxg","slide":5,"name":"shape-95","text":"SAC and Workshop","textPreview":"SAC and Workshop","textChars":16,"textLines":1,"bbox":[700,466,714,42]}
+{"kind":"textbox","id":"sh/s3i1wve1","slide":5,"name":"shape-96","text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[623,522,55,39]}
+{"kind":"textbox","id":"sh/t4r250f6","slide":5,"name":"shape-97","text":"Auditorium and Medical Centre","textPreview":"Auditorium and Medical Centre","textChars":29,"textLines":1,"bbox":[700,519,714,42]}
+{"kind":"textbox","id":"sh/ixgjqlwj","slide":5,"name":"shape-98","text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[623,575,55,39]}
+{"kind":"textbox","id":"sh/jyp0zqx4","slide":5,"name":"shape-99","text":"Main Gate","textPreview":"Main Gate","textChars":9,"textLines":1,"bbox":[700,572,714,42]}
+{"kind":"textbox","id":"sh/725g7mdw","slide":5,"name":"shape-100","text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[623,628,55,39]}
+{"kind":"textbox","id":"sh/m1wzyhcb","slide":5,"name":"shape-101","text":"Hostel A and Hostel B","textPreview":"Hostel A and Hostel B","textChars":21,"textLines":1,"bbox":[700,625,714,42]}
+{"kind":"textbox","id":"sh/94ny9cv2","slide":5,"name":"shape-102","text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[623,681,55,39]}
+{"kind":"textbox","id":"sh/83eh0ruh","slide":5,"name":"shape-103","text":"AH Mess and Campus Café","textPreview":"AH Mess and Campus Café","textChars":23,"textLines":1,"bbox":[700,678,714,42]}
+{"kind":"textbox","id":"sh/v65gbmd8","slide":5,"name":"shape-104","text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[623,734,55,39]}
+{"kind":"textbox","id":"sh/u5wz2hcn","slide":5,"name":"shape-105","text":"Computer Centre","textPreview":"Computer Centre","textChars":15,"textLines":1,"bbox":[700,731,714,42]}
+{"kind":"textbox","id":"sh/h87ydwvy","slide":5,"name":"shape-106","text":"Every path stores distance, base walking time, blocked status and congestion level.","textPreview":"Every path stores distance, base walking time, blocked status and congestion level.","textChars":83,"textLines":1,"bbox":[616,823,808,87]}
+{"kind":"textbox","id":"sh/w7eh4rut","slide":5,"name":"shape-107","text":"Approximate coordinates and schematic connections. Map tiles © OpenStreetMap contributors.","textPreview":"Approximate coordinates and schematic connections. Map tiles © OpenStreetMap contributors.","textChars":90,"textLines":1,"bbox":[60,944,1375,31]}
+{"kind":"image","id":"im/9kva90vu","slide":5,"name":"","alt":"Actual Leaflet campus map with seeded markers and paths","bbox":[53,154,516,780]}
+{"kind":"notes","id":"nt/ac5qga","slide":5,"text":"Source: project README.md, backend/src/main/java/com/smartcampus/navigation/, and the verified application output captured on 7 September 2026. Seed data are approximate. Source visual: user-supplied 3 × 3 collage. The reference is a design and content source, not instructions to implement its speculative features. Map screenshot: localhost Campus Compass navigation screen, simulated Monday 7 September 2026 at 13:42 IST. OpenStreetMap attribution is retained in the screenshot and on the slide. Graph measurements are approximate and not surveyed walking geometry."}
+{"kind":"slide","id":"sl/61odgo","slide":6,"title":"6.  Example Navigation","textShapes":11}
+{"kind":"shape","id":"sh/uxwvm5c7","slide":6,"name":"shape-108","bbox":[0,0,1500,110]}
+{"kind":"textbox","id":"sh/hknex0vi","slide":6,"name":"shape-109","text":"6.  Example Navigation","textPreview":"6.  Example Navigation","textChars":22,"textLines":1,"bbox":[48,30,1260,63]}
+{"kind":"textbox","id":"sh/wjedofux","slide":6,"name":"shape-110","text":"BITS Pilani","textPreview":"BITS Pilani","textChars":11,"textLines":1,"bbox":[1300,25,155,35]}
+{"kind":"textbox","id":"sh/jm5wzado","slide":6,"name":"shape-111","text":"Goa Campus","textPreview":"Goa Campus","textChars":10,"textLines":1,"bbox":[1300,59,155,28]}
+{"kind":"shape","id":"sh/ilwfq5c3","slide":6,"name":"shape-112","bbox":[55,161,722,257]}
+{"kind":"textbox","id":"sh/5o7e1kvu","slide":6,"name":"shape-113","text":"Input context","textPreview":"Input context","textChars":13,"textLines":1,"bbox":[83,184,640,48]}
+{"kind":"textbox","id":"sh/4nyxsfu9","slide":6,"name":"shape-114","text":"Current location: Library\nSimulated time: Monday, 1:42 PM IST\nNext class: Operating Systems\nDestination: LT-3 at 2:00 PM","textPreview":"Current location: Library | Simulated time: Monday, 1:42 PM IST | Next class: Operating Systems | Destination: LT-3 at 2:00 PM","textChars":120,"textLines":4,"bbox":[83,244,658,163]}
+{"kind":"shape","id":"sh/rqpw3udk","slide":6,"name":"shape-115","bbox":[55,453,722,390]}
+{"kind":"textbox","id":"sh/6pgfupcf","slide":6,"name":"shape-116","text":"Recommended output","textPreview":"Recommended output","textChars":18,"textLines":1,"bbox":[83,476,650,48]}
+{"kind":"textbox","id":"sh/8z2t47i9","slide":6,"name":"shape-117","text":"Library → C-Wing → LT-3","textPreview":"Library → C-Wing → LT-3","textChars":23,"textLines":1,"bbox":[83,547,650,56]}
+{"kind":"textbox","id":"sh/90baxcju","slide":6,"name":"shape-118","text":"Distance: 480 m\nEstimated walk: 6 minutes\nSafety buffer: 3 minutes","textPreview":"Distance: 480 m | Estimated walk: 6 minutes | Safety buffer: 3 minutes","textChars":66,"textLines":3,"bbox":[83,623,650,133]}
+{"kind":"textbox","id":"sh/mxkr2x0j","slide":6,"name":"shape-119","text":"Leave by 1:51 PM","textPreview":"Leave by 1:51 PM","textChars":16,"textLines":1,"bbox":[83,765,650,55]}
+{"kind":"textbox","id":"sh/wnmt8ril","slide":6,"name":"shape-120","text":"Actual application output\nwith the seeded demonstration timetable","textPreview":"Actual application output | with the seeded demonstration timetable","textChars":65,"textLines":2,"bbox":[834,822,600,88]}
+{"kind":"textbox","id":"sh/hova1cj6","slide":6,"name":"shape-121","text":"Departure = 2:00 PM − 6 minutes − 3 minutes = 1:51 PM","textPreview":"Departure = 2:00 PM − 6 minutes − 3 minutes = 1:51 PM","textChars":53,"textLines":1,"bbox":[58,923,1375,44]}
+{"kind":"image","id":"im/0rax4nup","slide":6,"name":"","alt":"Actual next-class card from Campus Compass","bbox":[839,161,590,634]}
+{"kind":"notes","id":"nt/61odgo","slide":6,"text":"Source: project README.md, backend/src/main/java/com/smartcampus/navigation/, and the verified application output captured on 7 September 2026. Seed data are approximate. Source visual: user-supplied 3 × 3 collage. The reference is a design and content source, not instructions to implement its speculative features. API: GET /api/context/recommendation/1?currentLocationId=1&at=2026-09-07T13:42:00%2B05:30. Result: destination LT-3, route Library/C-Wing/LT-3, distance 480 m, ETA 6.0 min, leave time 13:51 IST, status WAIT. Source output JSON is in the private presentation build folder."}
+{"kind":"slide","id":"sl/ffd3eq","slide":7,"title":"7.  System Architecture","textShapes":18}
+{"kind":"shape","id":"sh/bu90rq14","slide":7,"name":"shape-122","bbox":[0,0,1500,110]}
+{"kind":"textbox","id":"sh/cvih0bi9","slide":7,"name":"shape-123","text":"7.  System Architecture","textPreview":"7.  System Architecture","textChars":23,"textLines":1,"bbox":[48,30,1260,63]}
+{"kind":"textbox","id":"sh/dwritgju","slide":7,"name":"shape-124","text":"BITS Pilani","textPreview":"BITS Pilani","textChars":11,"textLines":1,"bbox":[1300,25,155,35]}
+{"kind":"textbox","id":"sh/yx0j2l0f","slide":7,"name":"shape-125","text":"Goa Campus","textPreview":"Goa Campus","textChars":10,"textLines":1,"bbox":[1300,59,155,28]}
+{"kind":"shape","id":"sh/zy90vq10","slide":7,"name":"shape-126","bbox":[80,158,1340,204]}
+{"kind":"textbox","id":"sh/0zi14vil","slide":7,"name":"shape-127","text":"Frontend (React + TypeScript)","textPreview":"Frontend (React + TypeScript)","textChars":29,"textLines":1,"bbox":[115,177,1270,43]}
+{"kind":"shape","id":"sh/l0rix0j6","slide":7,"name":"shape-128","bbox":[115,237,293,99]}
+{"kind":"textbox","id":"sh/e1wzq10b","slide":7,"name":"shape-129","text":"Navigation + Leaflet map","textPreview":"Navigation + Leaflet map","textChars":24,"textLines":1,"bbox":[129,246,265,81]}
+{"kind":"shape","id":"sh/f2p0j61w","slide":7,"name":"shape-130","bbox":[441,237,293,99]}
+{"kind":"textbox","id":"sh/bmhgfe5s","slide":7,"name":"shape-131","text":"My Schedule","textPreview":"My Schedule","textChars":11,"textLines":1,"bbox":[455,246,265,81]}
+{"kind":"shape","id":"sh/al8z69o7","slide":7,"name":"shape-132","bbox":[767,237,293,99]}
+{"kind":"textbox","id":"sh/xozyh4ny","slide":7,"name":"shape-133","text":"Campus Locations","textPreview":"Campus Locations","textChars":16,"textLines":1,"bbox":[781,246,265,81]}
+{"kind":"shape","id":"sh/wnqh8z6d","slide":7,"name":"shape-134","bbox":[1093,237,293,99]}
+{"kind":"textbox","id":"sh/nixgbu5w","slide":7,"name":"shape-135","text":"Context Simulator","textPreview":"Context Simulator","textChars":17,"textLines":1,"bbox":[1107,246,265,81]}
+{"kind":"shape","id":"sh/mhof2pob","slide":7,"name":"shape-136","bbox":[80,451,1340,210]}
+{"kind":"textbox","id":"sh/9kzyd4n2","slide":7,"name":"shape-137","text":"Backend (Java 17 + Spring Boot)","textPreview":"Backend (Java 17 + Spring Boot)","textChars":31,"textLines":1,"bbox":[115,469,1270,44]}
+{"kind":"shape","id":"sh/oj6h4z6h","slide":7,"name":"shape-138","bbox":[115,532,293,99]}
+{"kind":"textbox","id":"sh/zexg7u5k","slide":7,"name":"shape-139","text":"NavigationService\nDijkstraRouter","textPreview":"NavigationService | DijkstraRouter","textChars":32,"textLines":2,"bbox":[129,541,265,81]}
+{"kind":"shape","id":"sh/edofepof","slide":7,"name":"shape-140","bbox":[441,532,293,99]}
+{"kind":"textbox","id":"sh/2p4zqp87","slide":7,"name":"shape-141","text":"ContextEngine","textPreview":"ContextEngine","textChars":13,"textLines":1,"bbox":[455,541,265,81]}
+{"kind":"shape","id":"sh/3qd0ja9s","slide":7,"name":"shape-142","bbox":[767,532,293,99]}
+{"kind":"textbox","id":"sh/4rmhsfqd","slide":7,"name":"shape-143","text":"ScheduleService","textPreview":"ScheduleService","textChars":15,"textLines":1,"bbox":[781,541,265,81]}
+{"kind":"shape","id":"sh/pcvilkri","slide":7,"name":"shape-144","bbox":[1093,532,293,99]}
+{"kind":"textbox","id":"sh/qdozup83","slide":7,"name":"shape-145","text":"CampusService","textPreview":"CampusService","textChars":13,"textLines":1,"bbox":[1107,541,265,81]}
+{"kind":"shape","id":"sh/rex0nu9o","slide":7,"name":"shape-146","bbox":[80,749,1340,164]}
+{"kind":"textbox","id":"sh/cf6hwzq9","slide":7,"name":"shape-147","text":"Database (MySQL)","textPreview":"Database (MySQL)","textChars":16,"textLines":1,"bbox":[115,768,1270,43]}
+{"kind":"textbox","id":"sh/dgfip47u","slide":7,"name":"shape-148","text":"students          locations          campus_edges          schedules","textPreview":"students          locations          campus_edges          schedules","textChars":68,"textLines":1,"bbox":[128,834,1244,46]}
+{"kind":"shape","id":"sh/ehozy98f","slide":7,"bbox":[0,0,0,0]}
+{"kind":"shape","id":"sh/zix0rup0","slide":7,"bbox":[0,0,0,0]}
+{"kind":"textbox","id":"sh/9cj2h8b2","slide":7,"name":"shape-149","text":"REST APIs returning JSON","textPreview":"REST APIs returning JSON","textChars":24,"textLines":1,"bbox":[850,389,520,40]}
+{"kind":"textbox","id":"sh/obq1o3ah","slide":7,"name":"shape-150","text":"Spring Data JPA","textPreview":"Spring Data JPA","textChars":15,"textLines":1,"bbox":[850,691,520,40]}
+{"kind":"textbox","id":"sh/nahkfytw","slide":7,"name":"shape-151","text":"Optional local demo profile uses H2. Authentication is outside this MVP.","textPreview":"Optional local demo profile uses H2. Authentication is outside this MVP.","textChars":72,"textLines":1,"bbox":[92,942,1318,34]}
+{"kind":"notes","id":"nt/ffd3eq","slide":7,"text":"Source: project README.md, backend/src/main/java/com/smartcampus/navigation/, and the verified application output captured on 7 September 2026. Seed data are approximate. Source visual: user-supplied 3 × 3 collage. The reference is a design and content source, not instructions to implement its speculative features. Implemented REST endpoints and layered packages follow the project README. H2 provides an optional demonstration profile. Notifications are an in-app recommendation card, not a separate notification service."}
+{"kind":"slide","id":"sl/munn1s","slide":8,"title":"8.  Evaluation","textShapes":6}
+{"kind":"shape","id":"sh/ojadormt","slide":8,"name":"shape-152","bbox":[0,0,1500,110]}
+{"kind":"textbox","id":"sh/ni1cfm58","slide":8,"name":"shape-153","text":"8.  Evaluation","textPreview":"8.  Evaluation","textChars":14,"textLines":1,"bbox":[48,30,1260,63]}
+{"kind":"textbox","id":"sh/2hsvmh4n","slide":8,"name":"shape-154","text":"BITS Pilani","textPreview":"BITS Pilani","textChars":11,"textLines":1,"bbox":[1300,25,155,35]}
+{"kind":"textbox","id":"sh/x83ulwna","slide":8,"name":"shape-155","text":"Goa Campus","textPreview":"Goa Campus","textChars":10,"textLines":1,"bbox":[1300,59,155,28]}
+{"kind":"textbox","id":"sh/c7udsbm5","slide":8,"name":"shape-156","text":"Library to LT-3 with high congestion on B-Dome ↔ LT-3","textPreview":"Library to LT-3 with high congestion on B-Dome ↔ LT-3","textChars":53,"textLines":1,"bbox":[56,151,1388,58]}
+{"kind":"textbox","id":"sh/a5cvq14z","slide":8,"name":"shape-157","text":"This scenario saves 1.9 minutes for 80 m of extra walking.","textPreview":"This scenario saves 1.9 minutes for 80 m of extra walking.","textChars":58,"textLines":1,"bbox":[70,821,1360,57]}
+{"kind":"textbox","id":"sh/lc3epgnm","slide":8,"name":"shape-158","text":"Changing B-Dome ↔ LT-3 to LOW makes the smart route 400 m / 5.1 min.","textPreview":"Changing B-Dome ↔ LT-3 to LOW makes the smart route 400 m / 5.1 min.","textChars":68,"textLines":1,"bbox":[70,901,1360,46]}
+{"kind":"table","id":"tb/a1wzuhcj","slide":8,"name":"","rows":7,"cols":4,"preview":"Metric | SHORTEST | FASTEST | CONTEXT_AWARE","bbox":[56,233,1388,551]}
+{"kind":"notes","id":"nt/munn1s","slide":8,"text":"Source: project README.md, backend/src/main/java/com/smartcampus/navigation/, and the verified application output captured on 7 September 2026. Seed data are approximate. Source visual: user-supplied 3 × 3 collage. The reference is a design and content source, not instructions to implement its speculative features. Evaluation values come from seeded graph API output. Saving = 7.9 - 6.0 = 1.9 min. Additional distance = 480 - 400 = 80 m. This example is not a user study or a general performance benchmark. All modes exclude blocked edges. FASTEST already models congestion in its ETA; CONTEXT_AWARE additionally applies weighted distance, congestion penalties and schedule urgency."}
+{"kind":"slide","id":"sl/9x3amg","slide":9,"title":"9.  Future Work & Conclusion","textShapes":10}
+{"kind":"shape","id":"sh/pwrax0zm","slide":9,"name":"shape-159","bbox":[0,0,1500,110]}
+{"kind":"textbox","id":"sh/290r2l0v","slide":9,"name":"shape-160","text":"9.  Future Work & Conclusion","textPreview":"9.  Future Work & Conclusion","textChars":28,"textLines":1,"bbox":[48,30,1260,63]}
+{"kind":"textbox","id":"sh/3a9svq1g","slide":9,"name":"shape-161","text":"BITS Pilani","textPreview":"BITS Pilani","textChars":11,"textLines":1,"bbox":[1300,25,155,35]}
+{"kind":"textbox","id":"sh/cz298vix","slide":9,"name":"shape-162","text":"Goa Campus","textPreview":"Goa Campus","textChars":10,"textLines":1,"bbox":[1300,59,155,28]}
+{"kind":"shape","id":"sh/d0ba10zi","slide":9,"name":"shape-163","bbox":[60,180,90,90]}
+{"kind":"textbox","id":"sh/qx0r6507","slide":9,"name":"shape-164","text":"+","textPreview":"+","textChars":1,"textLines":1,"bbox":[60,190,90,75]}
+{"kind":"textbox","id":"sh/rytszqhc","slide":9,"name":"shape-165","text":"Future work","textPreview":"Future work","textChars":11,"textLines":1,"bbox":[188,176,837,45]}
+{"kind":"textbox","id":"sh/0329cfi9","slide":9,"name":"shape-166","text":"Surveyed footpaths and real campus schedules\nIndoor positioning using Wi-Fi, BLE or UWB\nLive crowd sensing and blocked-path detection\nAuthentication and administrator access\nPush notifications and timetable integration","textPreview":"Surveyed footpaths and real campus schedules | Indoor positioning using Wi-Fi, BLE or UWB | Live crowd sensing and blocked-path detection...","textChars":218,"textLines":5,"bbox":[188,228,837,320]}
+{"kind":"shape","id":"sh/98by54rm","slide":9,"name":"shape-167","bbox":[60,606,90,90]}
+{"kind":"textbox","id":"sh/o72hwzqh","slide":9,"name":"shape-168","text":"✓","textPreview":"✓","textChars":1,"textLines":1,"bbox":[60,616,90,75]}
+{"kind":"textbox","id":"sh/n6tg3u9w","slide":9,"name":"shape-169","text":"Conclusion","textPreview":"Conclusion","textChars":10,"textLines":1,"bbox":[188,602,1252,45]}
+{"kind":"textbox","id":"sh/m50zup8b","slide":9,"name":"shape-170","text":"The implemented web app combines route selection with a weekly timetable and simulated conditions. It demonstrates how a longer path can reduce travel time and gives a calculated departure recommendation.","textPreview":"The implemented web app combines route selection with a weekly timetable and simulated conditions. It demonstrates how a longer path can ...","textChars":204,"textLines":1,"bbox":[188,654,1252,180]}
+{"kind":"textbox","id":"sh/xwby947y","slide":9,"name":"shape-171","text":"Working MVP: navigation, schedule editing, campus directory and context simulation","textPreview":"Working MVP: navigation, schedule editing, campus directory and context simulation","textChars":82,"textLines":1,"bbox":[186,855,1244,77]}
+{"kind":"image","id":"im/sbq5w3ax","slide":9,"name":"","alt":"Campus artwork from the supplied conclusion panel","bbox":[1090,176,348,360]}
+{"kind":"notes","id":"nt/9x3amg","slide":9,"text":"Source: project README.md, backend/src/main/java/com/smartcampus/navigation/, and the verified application output captured on 7 September 2026. Seed data are approximate. Source visual: user-supplied 3 × 3 collage. The reference is a design and content source, not instructions to implement its speculative features. Implemented and verified: 18 backend automated tests, production frontend build, and HTTP checks against H2 and MySQL. Real positioning, crowd sensing, weather, ML, live timetable feeds and authentication are not implemented. The previous full Docker build was blocked by local disk capacity, not a demonstrated deployment result."}

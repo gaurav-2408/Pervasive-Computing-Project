@@ -3,6 +3,20 @@ CREATE TABLE IF NOT EXISTS students (
   name VARCHAR(100) NOT NULL,
   program VARCHAR(100) NOT NULL
 );
+CREATE TABLE IF NOT EXISTS student_accounts (
+  student_id BIGINT PRIMARY KEY,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  salt CHAR(32) NOT NULL,
+  password_hash CHAR(64) NOT NULL,
+  FOREIGN KEY (student_id) REFERENCES students(id)
+);
+CREATE TABLE IF NOT EXISTS student_enrollments (
+  student_id BIGINT NOT NULL,
+  semester VARCHAR(20) NOT NULL,
+  section_id VARCHAR(80) NOT NULL,
+  PRIMARY KEY (student_id, semester, section_id),
+  FOREIGN KEY (student_id) REFERENCES student_accounts(student_id)
+);
 CREATE TABLE IF NOT EXISTS locations (
   id BIGINT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
@@ -38,4 +52,10 @@ CREATE TABLE IF NOT EXISTS schedules (
 );
 CREATE TABLE IF NOT EXISTS seed_history (
   version INT PRIMARY KEY
+);
+CREATE TABLE IF NOT EXISTS walkway_conditions (
+  id BIGINT PRIMARY KEY,
+  blocked BOOLEAN NOT NULL DEFAULT FALSE,
+  congestion_level VARCHAR(10) NOT NULL DEFAULT 'LOW',
+  CHECK (congestion_level IN ('LOW','MEDIUM','HIGH'))
 );

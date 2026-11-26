@@ -9,7 +9,7 @@ interface ToolRegistry {
 }
 
 // Progressive enhancement: ordinary browsers need no agent API to use the application.
-export function useCampusTools(at?: string) {
+export function useCampusTools(at?: string, studentId = 1) {
   const time = useRef(at);
   time.current = at;
   useEffect(() => {
@@ -25,7 +25,7 @@ export function useCampusTools(at?: string) {
           annotations: { readOnlyHint: true, untrustedContentHint: true },
           async execute(input) {
             if (!input || typeof input !== 'object' || Object.keys(input).length) throw new Error('Expected an empty object.');
-            return (await api.locations()).map(({ id, name, type }) => ({ id, name, type }));
+            return (await api.locations()).map(({ id, name, type, mapped }) => ({ id, name, type, mapped }));
           },
         }, { signal: lifecycle.signal });
         await context.registerTool({
@@ -39,7 +39,7 @@ export function useCampusTools(at?: string) {
             if (Object.keys(value).some(k => k !== 'sourceId' && k !== 'destinationId') || !Number.isSafeInteger(value.sourceId) || !Number.isSafeInteger(value.destinationId) || Number(value.sourceId) < 1 || Number(value.destinationId) < 1) throw new Error('Location IDs must be positive integers.');
             const modes: RoutingMode[] = ['SHORTEST', 'FASTEST', 'CONTEXT_AWARE'];
             return Promise.all(modes.map(async mode => {
-              const route = await api.route(Number(value.sourceId), Number(value.destinationId), mode, time.current);
+              const route = await api.route(Number(value.sourceId), Number(value.destinationId), mode, time.current, studentId);
               return { mode, stops: route.route.map(l => l.name), distanceMeters: route.totalDistanceMeters, timeMinutes: route.estimatedTimeMinutes, reason: route.reason };
             }));
           },
@@ -48,5 +48,5 @@ export function useCampusTools(at?: string) {
     };
     void register();
     return () => lifecycle.abort();
-  }, []);
+  }, [studentId]);
 }

@@ -13,14 +13,15 @@ public class CampusService {
     private final LocationRepository locations;
     private final CampusEdgeRepository edges;
     private final StudentRepository students;
-    public CampusService(LocationRepository locations, CampusEdgeRepository edges, StudentRepository students) {
-        this.locations = locations; this.edges = edges; this.students = students;
+    private final WalkingNetwork network;
+    public CampusService(LocationRepository locations, CampusEdgeRepository edges, StudentRepository students, WalkingNetwork network) {
+        this.locations = locations; this.edges = edges; this.students = students; this.network=network;
     }
     public List<LocationResponse> locations() {
-        return locations.findAll().stream().sorted(Comparator.comparing(Location::getId)).map(LocationResponse::from).toList();
+        return locations.findAll().stream().sorted(Comparator.comparing(Location::getId)).map(network::locate).toList();
     }
     public LocationResponse location(Long id) {
-        return LocationResponse.from(locations.findById(id)
+        return network.locate(locations.findById(id)
             .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Campus location not found: " + id)));
     }
     public List<EdgeResponse> edges() {

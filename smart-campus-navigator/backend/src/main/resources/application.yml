@@ -1,4 +1,9 @@
 server:
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
   port: ${SERVER_PORT:8080}
 spring:
   application:
@@ -13,6 +18,7 @@ spring:
       ddl-auto: validate
   sql:
     init:
+      encoding: UTF-8
       mode: always
       schema-locations: classpath:db/schema.sql
       data-locations: classpath:db/seed.sql

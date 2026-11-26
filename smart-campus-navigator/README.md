@@ -5,20 +5,19 @@ A full-stack **web application** for BITS Pilani, K K Birla Goa Campus. The inte
 ## Included
 
 - React + TypeScript dashboard with Leaflet and OpenStreetMap tiles.
-- Java 17 / Spring Boot REST backend with Spring Data JPA and Bean Validation.
-- MySQL schema and restart-safe seed scripts: **18 locations, 30 bidirectional paths, 20 example classes, and one demo student**.
-- Dijkstra routing in `SHORTEST`, `FASTEST`, and `CONTEXT_AWARE` modes, with comparisons and ordered map coordinates.
-- Timetable creation, editing and deletion, with overlap validation.
-- Next-class detection, campus timezone handling, urgency-aware routing and departure recommendations.
-- Path blocking, low/medium/high congestion, and a date/time simulator.
-- An optional persistent H2 demo profile for trying the same application without installing MySQL.
-- Maven Wrapper, Docker Compose, tests, and sample HTTP requests.
+- Java 17 / Spring Boot backend, MySQL persistence and an optional embedded H2 demo database.
+- Connected walking graph with **86 OpenStreetMap ways** and the campus-sourced B-Dome academic passage. The saved routes follow roads, footways, steps and the signed academic passage.
+- **79 mapped campus locations**, including Main Gate, Placement Cell, Medical Centre, all seven CH hostels, nine AH hostels, six DH hostels, academic blocks, dining, sports and campus services. Placement Cell uses the B-Dome outdoor approach.
+- Shortest, fastest and context-aware Dijkstra routing, walking directions, manual closures and opt-in live pedestrian congestion estimates.
+- Live device GPS navigation, remaining distance/ETA, optional voice guidance, automatic off-route recalculation, accuracy handling and arrival detection.
+- Local student accounts, section-based timetable generation from the first-semester BITS Goa timetable, next-class recommendations, and a time simulator.
+- Maven Wrapper, Docker Compose, automated tests and runnable API examples.
 
-All campus coordinates, path lengths, walking times, courses and conditions are demonstration data. Routes are schematic straight connections between seeded points, not surveyed footpaths or indoor navigation. No live crowd sensing, authentication, positioning, college integration, or ML is included.
+Mapped routes end at an outdoor access point. Entrance approaches are approximate and explicitly identified; building entrances still need field surveys. See [walking navigation, coverage and phone setup](docs/walking-navigation.md).
 
 ## Quick start on Windows
 
-**Verification on this machine (6 September 2026):** the backend's 18 automated tests pass, the production React build succeeds, and all 9 HTTP checks pass against both embedded H2 and MySQL 8.4.11. The full Docker image build was attempted but stopped when drive C: filled up, producing Docker storage `input/output error` messages. Temporary build downloads were removed to recover some space. Free additional space or move Docker Desktop's disk image to a drive with capacity before retrying the full Docker build. No existing personal files or Docker volumes were deleted. Browser interaction/visual checks were not run.
+**Docker is not required for the demo profile.** If the app was already running, stop and restart both servers to load the updated backend/map. The executable JAR has been rebuilt; from `backend`, run `java -jar target/navigation-1.0.0.jar --spring.profiles.active=demo`. To compile future changes, use the wrapper commands below.
 
 Install **Java 17**, **Node.js 20.9+** (Node 22 LTS is also supported), and have an internet connection for the first dependency download. Maven is downloaded by the included wrapper; a global Maven installation is unnecessary.
 
@@ -123,22 +122,40 @@ Spring Boot runs `backend/src/main/resources/db/schema.sql` and `db/seed.sql` at
 
 If changing `SERVER_PORT`, update the frontend proxy in `frontend/vite.config.ts` too. Changing a MySQL environment password after its volume was initialized does not change the existing database account; update that account through MySQL.
 
+## Set up a student timetable
+
+On the sign-in screen, choose **Create an account**. Search by course code or title, add the courses you registered for, and pick one section per listed component. Single-section components are selected automatically. Select **Generate weekly timetable** to save your enrollment. Use **My schedule → Manage enrollment** to make changes. Manual entries remain separate and can still be edited. A time conflict keeps the previous selection and names the overlapping entries.
+
+The bundled catalog was extracted from the supplied first-semester 2026–2027 PDF. It has 377 courses, 789 sections, and 1,266 weekly meetings. Numbered periods follow the PDF's hour key. Period 6 ends at 2:00 PM. Listed period 12 uses the next hour in the published sequence (7:00–7:50 PM). Repeated rows for the same course, component, and section are combined. Explicit time ranges are preserved.
+
+The weekly schedule shows the room listed in the PDF. Lecture theatres, CC 219, the workshop, and the D-Spine approach have campus routing links. Rooms without a verified approach still appear in the schedule. Entries with times to be announced remain in **Manage enrollment**. Imported classes feed **Up Next** during the published classwork dates, 3 August through 27 November 2026. The import covers recurring teaching sessions. Refer to the source timetable for exams, holidays, and one-off changes.
+
+**Explore demo** opens the existing sample timetable. Student accounts are local to the application. The H2 or MySQL database stores account and enrollment records. The campus registration portal is independent.
+
+To reprocess this PDF, use Python with `pdfplumber` and run `python scripts/import-timetable.py <input.pdf> <output.json>`. The application reads `backend/src/main/resources/timetable/semester-2026-1.json`.
+
 ## Demonstrate the project
 
-1. Open **Navigation**. Select **Library → LT-3**. Compare the three route cards.
-2. With the original seed conditions, shortest is **Library → B-Dome → LT-3**, **400 m / 7.9 min**. Smart and fastest take **Library → C-Wing → LT-3**, **480 m / 6 min**, because the direct B-Dome connection is highly congested.
-3. Open **Context simulator**. Find **B-Dome ↔ LT-3**, change congestion from **High** to **Low**, and click **Apply**. The smart route now takes B-Dome, **400 m / 5.1 min**.
-4. Block that same path and apply. Every routing mode excludes it. Restore it to **Open / High** to return to the baseline.
-5. In the simulator, click **Try Monday, 1:42 PM**. This uses **7 September 2026, 13:42 IST**. The next class is Operating Systems at LT-3 at **14:00**. From Library, the baseline smart walk takes **6 minutes**, so **leave by 13:51** with a **3-minute buffer**.
-6. Set time to **13:52** to demonstrate `LEAVE_NOW`, or **13:59** to demonstrate `LATE`. Click **Use current time** when finished. Simulated time is shown in a banner and is session-only.
-7. Add or edit a class under **My schedule**. The next-class card updates automatically. Try an overlapping class to see validation. Timetables repeat weekly; after the week's last class, the next class is detected in the following week.
-8. Use **Campus locations** to search/filter places, focus the map, or set a destination.
+1. Choose **Library → LT-3**. The route follows the mapped footways and roads. Read the turn list and the explicit entrance-approach note.
+2. Compare routing modes. With all reports at Low, modes can legitimately choose the same route.
+3. Open **Context simulator**, click a mapped path or search by its OSM way ID, report congestion or a closure, and apply. All modes exclude a closed way; an unreachable journey reports no route. Restore the report after the demonstration.
+4. Use **Try Monday, 1:42 PM** to demonstrate next-class/departure calculations. The seed class is at LT-3 at 2 PM. The departure time is calculated from the actual mapped route ETA and the three-minute buffer.
+5. Add/edit a class under **My schedule**, or search **Campus locations**. Unverified locations cannot be chosen for navigation.
+6. For real walking, select a confirmed destination and press **Start live navigation**, then allow precise location. This uses device GPS and current time. Walk outdoors on campus; desktop location or off-campus GPS may be too inaccurate or outside mapped coverage.
 
-Normal routes and recommendations refresh every 30 seconds and after local context or timetable changes. Time simulation applies to both routing urgency and next-class recommendations. Students are seeded as ID `1`; this MVP has a shared demo workspace and does not authenticate users.
+[Phone HTTPS setup and GPS behavior](docs/walking-navigation.md) explain how to use the laptop backend from a phone. Ordinary LAN HTTP URLs cannot provide browser geolocation. Planned routes refresh every 30 seconds; live pace estimates and reported conditions refresh every 15 seconds. Choose **Explore demo** for the shared sample timetable (student ID 1).
+
+## Pervasive computing demonstration
+
+Campus Compass uses phone GPS, campus time, a weekly timetable, and recent GPS pace estimates alongside reported path conditions to support the student's current task. The app finds the next scheduled class and calculates when to leave from the selected location. During live navigation it checks GPS accuracy, tracks progress, and recalculates if the walker goes off route. Leaflet displays OpenStreetMap tiles. The Java backend runs Dijkstra on the bundled campus walking graph.
+
+For the classroom demo, set **7 September 2026 at 1:48 PM IST** in **Context simulator**. In **Navigation**, choose **AH-1** and **LT-3** with **Smart route**. The demo student has Operating Systems at 2:00 PM. With the passage open, the walk takes **6.0 minutes** and the app recommends leaving by **1:51 PM**. In the simulator, search for **Ice & Spice**, select **Show on map** for **Building passage near Ice & Spice** (way 346559956), close it and apply the report. The walk takes **10.4 minutes** and the app says **Time to head out for your next class**. Reopen the passage after the demo. These timings use the seeded map and timetable.
+
+**Live congestion** under the map shows recent estimates from participating walkers. Turn on **Share my walking pace during live navigation** before walking. At least three browser sessions must contribute on one path within two minutes. The map labels paths without enough readings as unavailable. [How the estimates work](docs/walking-navigation.md#live-pedestrian-congestion)
 
 ## Routing and context model
 
-All edges are **undirected**. Dijkstra uses a priority queue and adjacency lists. Blocked edges are omitted before search, in every mode. All edge costs are nonnegative.
+Dijkstra uses OSM node connectivity, a priority queue and adjacency lists. Pedestrian direction restrictions are respected. Reported closed ways are omitted in every mode. All costs are nonnegative. Distance comes from the full segment geometry, with walking speeds of 75 m/min on ordinary paths and 45 m/min on steps. GPS and building access points are projected onto existing segments; missing links are never invented.
 
 ```text
 adjustedTime = baseWalkingMinutes × congestionMultiplier
@@ -177,19 +194,27 @@ The complete runnable examples are in [`docs/api.http`](docs/api.http), suitable
 | --- | --- | --- |
 | GET | `/api/health` | Backend + database readiness and campus time |
 | GET | `/api/students/{id}` | Student DTO |
+| GET | `/api/session` | Current signed-in student |
+| POST | `/api/session/{register,login,logout}` | Local account session |
+| GET | `/api/timetable/catalog` | Semester courses, sections, and weekly meeting times |
+| GET, PUT | `/api/enrollments` | Read or replace the signed-in student's section choices |
 | GET | `/api/locations` | Campus location DTOs |
 | GET | `/api/locations/{id}` | One location |
-| GET | `/api/edges` | Current path graph and conditions |
-| POST | `/api/routes` | Calculate a route |
+| GET | `/api/walkways` | Mapped way geometries and reported conditions |
+| GET | `/api/walkways/metadata` | Source, license, download date and coverage counts |
+| POST | `/api/routes` | Plan a route between confirmed places |
+| POST | `/api/routes/from-position` | Plan a route from detected coordinates, with optional simulated time |
+| POST | `/api/routes/live` | Route from a current GPS position |
 | GET | `/api/schedules/student/{studentId}` | Weekly timetable |
 | POST | `/api/schedules` | Add a class; returns 201 |
 | PUT | `/api/schedules/{id}` | Replace a class |
 | DELETE | `/api/schedules/{id}` | Remove a class; returns 204 |
 | GET | `/api/context/next-destination/{studentId}` | Next class; 204 if the timetable is empty |
 | GET | `/api/context/recommendation/{studentId}?currentLocationId=1` | Next class, route and departure recommendation |
-| PUT | `/api/edges/{edgeId}/context` | Update blocked/congestion state |
+| POST | `/api/walkways/{id}/observations` | Submit one opt-in, recent pace sample for the browser session |
+| PUT | `/api/walkways/{osmWayId}/context` | Update a mapped way's blocked/congestion report |
 
-Both context endpoints accept an optional `at` query parameter. Encode `+` as `%2B` in URLs. Route requests accept optional `at`, `studentId`, and `routingMode` fields. The mode defaults to `CONTEXT_AWARE`.
+Both context endpoints accept an optional `at` query parameter. Encode `+` as `%2B` in URLs. Route requests accept optional `at`, `studentId`, and `routingMode` fields. The mode defaults to `CONTEXT_AWARE`. Live routing accepts `latitude`, `longitude`, `accuracyMeters`, `destinationId`, optional `studentId` and `routingMode`; it always uses current time. Route responses include detailed `coordinates`, `steps`, `wayIds`, mapped distance, separate access distances, warnings and map provenance. The legacy `edges` response array is empty; `/api/edges` is retained only for old demo compatibility and does not control mapped routes.
 
 Example PowerShell request:
 
@@ -214,13 +239,15 @@ backend/
     entity/          Location, CampusEdge, Student, Schedule, enums
     exception/       API errors, validation and exception handling
     repository/      Spring Data JPA repositories
-    service/         CampusService, NavigationService, ScheduleService, ContextEngine
+    service/         WalkingNetwork, CampusService, NavigationService, ScheduleService, ContextEngine
   src/main/resources/
     application.yml, application-demo.yml
     db/schema.sql, db/seed.sql
+    map/             Attributed OSM extract and connected walking network
   src/test/          Algorithm and API integration tests
 frontend/
-  src/               React pages, map, API client, shared types and CSS
+  src/               React pages, GPS hook, navigation math, map and API client
+  tests/             GPS lifecycle and navigation tests
   vite.config.ts     Local API proxy
   nginx.conf         Production API proxy
   Dockerfile
@@ -239,13 +266,14 @@ cd backend
 # Frontend: strict TypeScript check and production bundle
 cd ..\frontend
 npm ci
+npm test
 npm run build
 npm run preview
 ```
 
 The executable backend is `backend/target/navigation-1.0.0.jar`. Run it with `java -jar target/navigation-1.0.0.jar --spring.profiles.active=demo` from `backend`, or omit the profile for MySQL. `npm run preview` serves the frontend on **http://127.0.0.1:4173** and requires a running backend on port 8080.
 
-The test suite covers all three routing modes, congestion, urgency, blocked/disconnected paths, bidirectionality, zero-distance journeys, Dijkstra relaxation, REST validation, timetable CRUD and conflicts, timezone conversion, week rollover, departure recommendations, late arrival and empty timetables. Tests run on an isolated H2 database in MySQL compatibility mode; they do not alter the local demo database.
+The backend tests cover OSM geometry, all mapped destinations, two-way AH and CH hostel routes, virtual GPS starts, congestion, closed/disconnected routes, validation, timetable CRUD and recommendations. Frontend tests cover GPS quality, progress, turn timing, permission denial, cancellation, off-route rerouting and arrival. Tests use isolated H2 and simulated GPS; they do not alter the local demo database or physically validate a campus walk. See [verification results](docs/verification.md).
 
 With the application running, execute the HTTP smoke checks from the project directory:
 
@@ -255,17 +283,13 @@ node scripts/verify-api.mjs
 node scripts/verify-api.mjs http://127.0.0.1:5173/api --mutate
 ```
 
-The optional mutation checks temporarily block path 2 and create a Saturday 06:00 class, then restore the path and delete the temporary class. They assume the supplied seed timetable and an available route. For the Docker frontend, use `http://localhost:3000/api` as the base URL.
+The optional mutation checks temporarily close an OSM way and create a Saturday 06:00 class, then restore the report and delete the class. Use a development database with the seed timetable. For the Docker frontend use `http://localhost:3000/api` as the base URL.
 
-The optional WebMCP enhancement exposes read-only `list_campus_locations` and `compare_campus_routes` tools in supporting browsers. It is feature-detected and not required for any UI feature. No supported WebMCP validation context was available during implementation; registration and tool invocation remain unverified in such a browser. Browser interaction and visual QA were not run.
+## Map data and extending the project
 
-## Changing seed data and extending the project
-
-- Edit `db/seed.sql` to replace the approximate coordinates, distances, base walking times and example courses for a fresh database. To modify existing records, use SQL updates; changing the seed file intentionally does not overwrite saved data.
-- Modify the graph's source/destination IDs and measurements together. A map segment directly connects its two locations; accurate footpath geometry is future work.
-- Tune scoring in `DijkstraRouter`, congestion factors in `CongestionLevel`, and urgency in `NavigationService` / `ContextEngine`.
-- Configure departure safety time with `SAFETY_BUFFER_MINUTES`.
-- Authentication, access-controlled administration, live campus datasets, real positioning, and sensing are intentionally outside this MVP. Keep this unprotected demo local.
-- OpenStreetMap tiles and Google Fonts require internet. Location markers, routes and local system fonts continue to work without those external assets, while unavailable map tiles show a notice. Respect the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/) before hosting publicly.
-
-Reference documentation: [Spring Boot](https://docs.spring.io/spring-boot/3.5/index.html), [Leaflet quick start](https://leafletjs.com/examples/quick-start/).
+- [Walking navigation documentation](docs/walking-navigation.md) covers source attribution, map refresh, verified place IDs, GPS behavior, HTTPS setup and field acceptance.
+- Existing timetable and legacy location records are preserved. Corrected place coordinates are supplied from the OSM snapshot at the API layer; new manual reports use the additive `walkway_conditions` table.
+- Tune mapped routing costs in `WalkingNetwork`, congestion factors in `CongestionLevel`, and departure time with `SAFETY_BUFFER_MINUTES`.
+- Optional WebMCP tools expose read-only locations (including their mapped status) and route comparisons in supporting browsers. Ordinary UI use does not depend on them; their registration has not been tested in a WebMCP-enabled browser.
+- OSM tiles and Google Fonts need internet. The saved network and local system fonts still work without them. Respect the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/) when hosting.
+- Campus single sign-on, walkway administration access controls, verified accessibility and field calibration of congestion thresholds remain future work. Keep this shared demonstration on a trusted development network.

@@ -19,17 +19,23 @@ class ApiIntegrationTest {
     @Autowired ObjectMapper json;
     @Autowired ScheduleRepository schedules;
     @Autowired CampusEdgeRepository edges;
+    @Autowired WalkwayConditionRepository walkwayConditions;
+    @Autowired com.smartcampus.navigation.service.WalkingNetwork network;
 
     @Test void campusIsSeeded() throws Exception {
-        mvc.perform(get("/api/locations")).andExpect(status().isOk()).andExpect(jsonPath("$",hasSize(18)));
+        mvc.perform(get("/api/locations")).andExpect(status().isOk()).andExpect(jsonPath("$",hasSize(83)));
         mvc.perform(get("/api/edges")).andExpect(status().isOk()).andExpect(jsonPath("$",hasSize(30)));
         mvc.perform(get("/api/locations/999")).andExpect(status().isNotFound());
     }
-    @Test void evaluationModesProduceDifferentRoutes() throws Exception {
-        mvc.perform(post("/api/routes").contentType("application/json").content("{\"sourceId\":1,\"destinationId\":5,\"routingMode\":\"SHORTEST\"}"))
-            .andExpect(status().isOk()).andExpect(jsonPath("$.totalDistanceMeters").value(400)).andExpect(jsonPath("$.route[1].name").value("B-Dome"));
-        mvc.perform(post("/api/routes").contentType("application/json").content("{\"sourceId\":1,\"destinationId\":5}"))
-            .andExpect(status().isOk()).andExpect(jsonPath("$.totalDistanceMeters").value(480)).andExpect(jsonPath("$.route[1].name").value("C-Wing"));
+    @Test void everyModeUsesMappedGeometryAndDirections() throws Exception {
+        for(String mode:java.util.List.of("SHORTEST","FASTEST","CONTEXT_AWARE")) {
+            mvc.perform(post("/api/routes").contentType("application/json").content("{\"sourceId\":1,\"destinationId\":5,\"routingMode\":\""+mode+"\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.geometrySource").value("OSM_AND_CAMPUS_WALKING_NETWORK"))
+                .andExpect(jsonPath("$.coordinates.length()",greaterThan(10)))
+                .andExpect(jsonPath("$.steps.length()",greaterThan(1)))
+                .andExpect(jsonPath("$.mappedDistanceMeters",greaterThan(200.0)))
+                .andExpect(jsonPath("$.startAccessDistanceMeters",greaterThan(0.0)));
+        }
     }
     @Test void validationAndMissingResourcesReturnUsefulStatuses() throws Exception {
         mvc.perform(post("/api/routes").contentType("application/json").content("{}"))
@@ -40,14 +46,19 @@ class ApiIntegrationTest {
             .andExpect(status().isBadRequest());
         mvc.perform(get("/api/context/recommendation/1")).andExpect(status().isBadRequest());
     }
-    @Test void changingPathContextReroutesImmediately() throws Exception {
-        mvc.perform(put("/api/edges/2/context").contentType("application/json").content("{\"blocked\":false,\"congestionLevel\":\"LOW\"}"))
-            .andExpect(status().isOk());
-        mvc.perform(post("/api/routes").contentType("application/json").content("{\"sourceId\":1,\"destinationId\":5}"))
-            .andExpect(jsonPath("$.route[1].name").value("B-Dome"));
-        mvc.perform(put("/api/edges/2/context").contentType("application/json").content("{\"blocked\":true,\"congestionLevel\":\"LOW\"}"));
-        mvc.perform(post("/api/routes").contentType("application/json").content("{\"sourceId\":1,\"destinationId\":5,\"routingMode\":\"SHORTEST\"}"))
-            .andExpect(status().isOk()).andExpect(jsonPath("$.edges[*].id",not(hasItem(2))));
+    @Test void closingMappedWaysCannotLeaveAStaleRoute() throws Exception {
+        String response=mvc.perform(post("/api/routes").contentType("application/json").content("{\"sourceId\":1,\"destinationId\":5}"))
+            .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        var wayIds = json.readTree(response).get("wayIds");
+        long way = wayIds.get(wayIds.size() / 2).asLong();
+        mvc.perform(put("/api/walkways/"+way+"/context").contentType("application/json").content("{\"blocked\":true,\"congestionLevel\":\"LOW\"}"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.blocked").value(true));
+        for(String mode:java.util.List.of("SHORTEST","FASTEST","CONTEXT_AWARE")) {
+            var result=mvc.perform(post("/api/routes").contentType("application/json").content("{\"sourceId\":1,\"destinationId\":5,\"routingMode\":\""+mode+"\"}"))
+                .andReturn().getResponse();
+            org.junit.jupiter.api.Assertions.assertTrue(result.getStatus()==200||result.getStatus()==422);
+            if(result.getStatus()==200) for(var id:json.readTree(result.getContentAsString()).get("wayIds")) org.junit.jupiter.api.Assertions.assertNotEquals(way,id.asLong());
+        }
     }
     @Test void nextClassUsesCampusTimezoneAndWeekRollover() throws Exception {
         mvc.perform(get("/api/context/next-destination/1").param("at","2026-09-07T08:12:00Z"))
@@ -56,10 +67,13 @@ class ApiIntegrationTest {
             .andExpect(status().isOk()).andExpect(jsonPath("$.startsAt",startsWith("2026-09-14T09:00")));
     }
     @Test void departureSubtractsTravelAndBuffer() throws Exception {
-        mvc.perform(get("/api/context/recommendation/1").param("currentLocationId","1").param("at","2026-09-07T13:42:00+05:30"))
-            .andExpect(status().isOk()).andExpect(jsonPath("$.recommendedLeaveTime",startsWith("2026-09-07T13:51")))
-            .andExpect(jsonPath("$.route.urgent").value(true)).andExpect(jsonPath("$.status").value("WAIT"));
-        mvc.perform(get("/api/context/recommendation/1").param("currentLocationId","1").param("at","2026-09-07T13:52:00+05:30"))
+        var response=mvc.perform(get("/api/context/recommendation/1").param("currentLocationId","1").param("at","2026-09-07T13:42:00+05:30"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.route.urgent").value(true)).andExpect(jsonPath("$.status").value("WAIT"))
+            .andReturn().getResponse().getContentAsString();
+        var body=json.readTree(response);
+        var expected=java.time.OffsetDateTime.parse("2026-09-07T14:00:00+05:30").minusMinutes(3).minusSeconds((long)Math.ceil(body.get("route").get("estimatedTimeMinutes").asDouble()*60));
+        org.junit.jupiter.api.Assertions.assertEquals(expected,java.time.OffsetDateTime.parse(body.get("recommendedLeaveTime").asText()));
+        mvc.perform(get("/api/context/recommendation/1").param("currentLocationId","1").param("at",expected.plusSeconds(1).toString()))
             .andExpect(jsonPath("$.status").value("LEAVE_NOW"));
         mvc.perform(get("/api/context/recommendation/1").param("currentLocationId","1").param("at","2026-09-07T13:59:00+05:30"))
             .andExpect(jsonPath("$.status").value("LATE"));
@@ -90,10 +104,33 @@ class ApiIntegrationTest {
             .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("NO_UPCOMING_CLASS"));
     }
     @Test void isolatedSourceReturnsNoRouteButPreservesNextClass() throws Exception {
-        edges.findAll().forEach(e -> { e.setBlocked(true); edges.save(e); }); edges.flush();
+        network.walkways().forEach(e->network.update(e.id(),new com.smartcampus.navigation.dto.EdgeContextRequest(true,com.smartcampus.navigation.entity.CongestionLevel.LOW)));walkwayConditions.flush();
         mvc.perform(post("/api/routes").contentType("application/json").content("{\"sourceId\":1,\"destinationId\":5}"))
             .andExpect(status().isUnprocessableEntity());
         mvc.perform(get("/api/context/recommendation/1").param("currentLocationId","1").param("at","2026-09-07T13:42:00+05:30"))
             .andExpect(jsonPath("$.status").value("NO_ROUTE")).andExpect(jsonPath("$.nextClass.schedule.destinationLocationId").value(5));
+    }
+
+    // Let the real service transaction complete, so a caught routing exception cannot
+    // be hidden by the test's usual rollback-only outer transaction.
+    @Test @Transactional(propagation=org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
+    void unverifiedSourceReturnsNoRouteAfterTheServiceTransactionCompletes() throws Exception {
+        mvc.perform(get("/api/context/recommendation/1").param("currentLocationId","7").param("at","2026-09-07T13:42:00+05:30"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("NO_ROUTE"))
+            .andExpect(jsonPath("$.nextClass.schedule.destinationLocationId").value(5))
+            .andExpect(jsonPath("$.message",containsString("unverified")));
+    }
+
+    @Test @Transactional(propagation=org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
+    void blockedNetworkReturnsNoRouteAfterTheServiceTransactionCompletes() throws Exception {
+        var originals=network.walkways();
+        try {
+            originals.forEach(e->network.update(e.id(),new com.smartcampus.navigation.dto.EdgeContextRequest(true,com.smartcampus.navigation.entity.CongestionLevel.LOW)));
+            mvc.perform(get("/api/context/recommendation/1").param("currentLocationId","1").param("at","2026-09-07T13:42:00+05:30"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("NO_ROUTE"))
+                .andExpect(jsonPath("$.nextClass.schedule.destinationLocationId").value(5));
+        } finally {
+            originals.forEach(e->network.update(e.id(),new com.smartcampus.navigation.dto.EdgeContextRequest(e.blocked(),e.congestionLevel())));
+        }
     }
 }

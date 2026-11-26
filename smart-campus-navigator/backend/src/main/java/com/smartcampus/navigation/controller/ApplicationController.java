@@ -1,5 +1,7 @@
 package com.smartcampus.navigation.controller;
 import java.time.*;
+import jakarta.servlet.http.HttpServletRequest;
+import com.smartcampus.navigation.service.StudentSession;
 import org.springframework.core.env.Environment;
 import org.springframework.web.bind.annotation.*;
 import com.smartcampus.navigation.service.CampusService;
@@ -13,7 +15,8 @@ public class ApplicationController {
     }
     public record StudentResponse(Long id, String name, String program) {}
     public record AppInfo(String status, String database, String timezone, ZonedDateTime currentTime) {}
-    @GetMapping("/students/{id}") public StudentResponse student(@PathVariable Long id) {
+    @GetMapping("/students/{id}") public StudentResponse student(@PathVariable Long id, HttpServletRequest request) {
+        StudentSession.checkRead(request, id);
         var s = campus.student(id); return new StudentResponse(s.getId(), s.getName(), s.getProgram());
     }
     @GetMapping("/health") public AppInfo health() {

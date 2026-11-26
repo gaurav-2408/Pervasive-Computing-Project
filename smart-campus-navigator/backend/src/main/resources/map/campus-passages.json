@@ -1,0 +1,97 @@
+[
+  {
+    "id": -1001,
+    "name": "B-Dome academic passage",
+    "sourceUrl": "https://www.bits-goa.ac.in/bits-goa-campus/index.htm",
+    "firstNodeId": 900000000001,
+    "startNode": 3670523564,
+    "endNode": 3670523658,
+    "bends": [
+      [
+        15.392091,
+        73.880595
+      ],
+      [
+        15.3924,
+        73.880561
+      ],
+      [
+        15.392585,
+        73.880436
+      ],
+      [
+        15.392798,
+        73.880291
+      ],
+      [
+        15.392846,
+        73.880097
+      ],
+      [
+        15.392922,
+        73.879945
+      ],
+      [
+        15.393087,
+        73.879862
+      ],
+      [
+        15.39324,
+        73.87985
+      ],
+      [
+        15.393351,
+        73.879995
+      ],
+      [
+        15.39342,
+        73.88024
+      ]
+    ]
+  },
+  {
+    "id": -1002,
+    "name": "B-Dome lobby entrance",
+    "sourceUrl": "https://sites.google.com/goa.bits-pilani.ac.in/map-contacts-info-ismc26goa",
+    "firstNodeId": 900000001001,
+    "startNode": 12911877284,
+    "endNode": 900000000003,
+    "bends": [
+      [
+        15.3925024,
+        73.8801394
+      ],
+      [
+        15.3926157,
+        73.8801764
+      ],
+      [
+        15.3926098,
+        73.8803617
+      ]
+    ]
+  },
+  {
+    "id": -1003,
+    "name": "Flag Lawns footpath",
+    "highway": "footway",
+    "sourceNote": "Student-reported crossing from Flag Lawns to the Library covered walkway, 25 November 2026. Alignment is approximate.",
+    "startNode": 3670530136,
+    "endNode": 900000002000,
+    "junctions": [
+      {
+        "id": 900000002000,
+        "way": 362800552,
+        "between": [
+          3670523578,
+          3670523564
+        ],
+        "at": [
+          15.3918753,
+          73.8805349
+        ]
+      }
+    ],
+    "bends": []
+  }
+]

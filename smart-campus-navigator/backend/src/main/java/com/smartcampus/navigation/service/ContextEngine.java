@@ -1,6 +1,8 @@
 package com.smartcampus.navigation.service;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
+import java.util.Objects;
+import java.util.function.BiFunction;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
@@ -20,24 +22,38 @@ public class ContextEngine {
         this.schedules = schedules; this.navigation = navigation; this.campus = campus; this.safetyBuffer = safetyBuffer;
     }
     public ContextRecommendationResponse recommendation(Long studentId, Long sourceId, OffsetDateTime at) {
-        ZonedDateTime now = navigation.now(at);
         campus.location(sourceId);
+        return recommendation(studentId, sourceId, at,
+            (destinationId, urgent) -> navigation.calculate(sourceId, destinationId, RoutingMode.CONTEXT_AWARE, urgent));
+    }
+    public ContextRecommendationResponse recommendation(Long studentId, GpsPosition position, OffsetDateTime at) {
+        return recommendation(studentId, null, at,
+            (destinationId, urgent) -> navigation.calculate(position, destinationId, RoutingMode.CONTEXT_AWARE, urgent));
+    }
+    private ContextRecommendationResponse recommendation(Long studentId, Long sourceId, OffsetDateTime at,
+            BiFunction<Long, Boolean, RouteResponse> routeFromSource) {
+        ZonedDateTime now = navigation.now(at);
         NextDestinationResponse next = schedules.next(studentId, now).orElse(null);
         if (next == null) return new ContextRecommendationResponse(null, null, null, null, safetyBuffer,
             "NO_UPCOMING_CLASS", "Your timetable is clear. Add a class to get a departure recommendation.", now);
+        if (next.schedule().destinationLocationId() == null) {
+            String room = next.schedule().room();
+            String message = room == null ? "The room for your next class is to be announced."
+                : "Your next class is in " + room + ". This room has no mapped approach yet.";
+            return new ContextRecommendationResponse(next, null, null, null, safetyBuffer, "NO_ROUTE", message, now);
+        }
         RouteResponse route;
         try {
-            route = navigation.calculate(sourceId, next.schedule().destinationLocationId(), RoutingMode.CONTEXT_AWARE,
-                next.minutesUntilStart() <= 30);
+            route = routeFromSource.apply(next.schedule().destinationLocationId(), next.minutesUntilStart() <= 30);
         } catch (ApiException e) {
             if (e.status() != HttpStatus.UNPROCESSABLE_ENTITY) throw e;
             return new ContextRecommendationResponse(next, null, null, null, safetyBuffer, "NO_ROUTE",
-                "Your next class is scheduled, but no open walking route is available from here.", now);
+                "Your next class is scheduled. " + e.getMessage(), now);
         }
         long travelSeconds = (long) Math.ceil(route.estimatedTimeMinutes() * 60);
         ZonedDateTime leave = next.startsAt().minusSeconds(travelSeconds).minusMinutes(safetyBuffer);
         ZonedDateTime arrival = now.plusSeconds(travelSeconds);
-        String status = sourceId.equals(next.schedule().destinationLocationId()) ? "AT_DESTINATION"
+        String status = Objects.equals(sourceId, next.schedule().destinationLocationId()) ? "AT_DESTINATION"
             : arrival.isAfter(next.startsAt()) ? "LATE" : !now.isBefore(leave) ? "LEAVE_NOW" : "WAIT";
         String message = switch (status) {
             case "AT_DESTINATION" -> "You are already at the location of your next class.";
